@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BharatTrip — Discover India, Experience Its Culture</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%23070d18' stroke='%23ff9933' stroke-width='2'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%23ff9933'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <!-- TOP TRANSLUCENT GLASS NAVIGATION BAR -->
+  <header class="top-nav" role="banner">
+    <a href="#home" class="brand-logo" data-nav="home" aria-label="BharatTrip Home">
+      <span class="brand-emblem" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="1.8" stroke-opacity="0.85"/>
+          <circle cx="18" cy="18" r="4" fill="#FF9933"/>
+          <path d="M18 4V11M18 25V32M4 18H11M25 18H32M8.1 8.1L13 13M23 23L27.9 27.9M27.9 8.1L23 13M13 23L8.1 27.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <polygon points="18,8 21,17 18,15 15,17" fill="#FFFFFF"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">BharatTrip</span>
+        <span class="brand-sub">Discover India</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <button type="button" class="nav-link active" data-section="home">Home</button>
+      <button type="button" class="nav-link" data-section="nearby">Near Me (AI Top 5)</button>
+      <button type="button" class="nav-link" data-section="destinations">Destinations (36 States/UTs)</button>
+      <button type="button" class="nav-link" data-section="features">7 Smart Features</button>
+      <button type="button" class="nav-link" data-section="analytics">Analytics &amp; Research</button>
+    </nav>
+
+    <div class="nav-utilities">
+      <button type="button" id="openSearchBtn" class="icon-circle-btn" aria-label="Search Pan-India Destinations (Ctrl+K)" title="Search 36 States & 180 Places (Ctrl+K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="M20 20l-4.2-4.2"></path>
+        </svg>
+      </button>
+      <button type="button" id="originPillBtn" class="user-greeting-pill" title="Click to configure GPS or City Origin Hub">
+        <span class="greeting-main">Namaste, Traveller</span>
+        <span class="gps-badge" id="gpsStatusBadge">
+          <span class="gps-dot"></span>
+          <span id="gpsCityLabel">AITM Belagavi</span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- FULL-VIEWPORT CINEMATIC HERO CANVAS (100vw x 100vh) -->
+  <main id="homeSection" class="hero-canvas" aria-label="Cinematic Pan-India Explorer">
+    <!-- Dynamic Full-Bleed Background -->
+    <div class="hero-bg-wrap" aria-hidden="true">
+      <div id="heroBgPrev" class="hero-bg-layer"></div>
+      <div id="heroBgCurr" class="hero-bg-layer active"></div>
+      <div class="hero-scrim"></div>
+    </div>
+
+    <!-- Left Vertical Step & Scroll Indicator Rail -->
+    <aside class="left-rail" aria-label="State Progression Rail">
+      <div class="rail-hairline"></div>
+      <div id="railDots" class="rail-dots" role="tablist" aria-label="Quick state dots"></div>
+      <div class="rail-label">EXPLORE INDIA</div>
+    </aside>
+
+    <!-- Hero Content Grid: Left Editorial + Right Overlapping Card Carousel -->
+    <div class="hero-stage">
+      <!-- Left-Aligned Hero Editorial Block -->
+      <section class="hero-editorial" aria-live="polite">
+        <div class="hero-kicker">
+          <span id="heroTypePill" class="type-pill">STATE · SOUTH INDIA</span>
+          <span id="heroFootfallPill" class="footfall-pill">18.92M Annual Visitors</span>
+        </div>
+
+        <div class="title-stack">
+          <div id="heroWatermark" class="hero-watermark" aria-hidden="true">LADAKH</div>
+          <h1 id="heroTitle" class="hero-title">KERALA</h1>
+        </div>
+
+        <p id="heroSubtext" class="hero-subtext">
+          Known as God's Own Country, Kerala blends emerald tea estates in Munnar, tranquil Alleppey backwaters, Kathakali dance traditions, and 18.9M+ annual domestic and international visitors.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" id="exploreStateBtn" class="cta-explore">
+            <span>Explore</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="M13 6l6 6-6 6"></path>
+            </svg>
+          </button>
+          <button type="button" id="navigateFocalBtn" class="cta-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+            <span>Navigate Top Spot</span>
+          </button>
+        </div>
+
+        <button type="button" id="heroLiveDiscoveryPill" class="hero-live-pill">
+          <span class="radar-dot"></span>
+          <span id="heroLiveStatusText">Detecting live GPS for AI Top-5 Near You...</span>
+          <span class="hero-live-arrow">View Top 5 →</span>
+        </button>
+      </section>
+
+      <!-- Right-Side Overlapping Horizontal Destination Card Carousel -->
+      <section class="hero-carousel-zone" aria-label="Featured Destination Cards">
+        <div id="carouselTrack" class="carousel-track"></div>
+
+        <div class="carousel-footer">
+          <div class="carousel-arrows">
+            <button type="button" id="prevSlideBtn" class="carousel-arrow-btn" aria-label="Previous State or Destination">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 18l-6-6 6-6"></path>
+              </svg>
+            </button>
+            <button type="button" id="nextSlideBtn" class="carousel-arrow-btn" aria-label="Next State or Destination">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="slide-counter" aria-label="Current State Slide Counter">
+            <span id="counterCurrent" class="counter-num">01</span>
+            <span class="counter-line"></span>
+            <span id="counterTotal" class="counter-total">36</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- EXPANDED PAN-INDIA WORKSPACE SECTIONS (NEAR ME AI TOP 5, 36 STATES, 7 SMART FEATURES, ANALYTICS) -->
+  <section id="workspaceShell" class="workspace-shell hidden" aria-label="BharatTrip Smart Workspace">
+    <!-- 0. AI-POWERED LIVE LOCATION DISCOVERY & SMART NAVIGATION -->
+    <div id="panelNearby" class="workspace-panel hidden">
+      <div class="live-status-banner">
+        <div class="live-radar-block">
+          <div class="radar-ring-wrap" aria-hidden="true">
+            <span class="radar-ring"></span>
+            <span class="radar-ring delay"></span>
+            <span class="radar-core"></span>
+          </div>
+          <div>
+            <span class="eyebrow" style="margin-bottom:2px;">AI LIVE LOCATION DISCOVERY · ALL 36 STATES &amp; UTs</span>
+            <h2 id="liveDashHeading" style="font-family:var(--font-display);font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.05;">Detecting Your Location...</h2>
+            <p id="liveDashSubline" class="panel-desc" style="margin-top:4px;">Requesting GPS permission to identify your city, district, and state.</p>
+          </div>
+        </div>
+
+        <div class="live-controls-bar">
+          <button type="button" id="dashDetectGpsBtn" class="btn-primary-sm">Detect My Live GPS</button>
+          <button type="button" id="dashWatchBtn" class="mini-btn">Watch Movement</button>
+          <select id="dashScopeSelect" class="glass-input" aria-label="Recommendation Scope">
+            <option value="smart">State + Nearby (AI Smart)</option>
+            <option value="state_only">Current State Only</option>
+          </select>
+          <select id="dashModeSelect" class="glass-input" aria-label="Travel Mode">
+            <option value="driving">Driving (Car / Cab)</option>
+            <option value="cycling">Cycling</option>
+            <option value="walking">Walking</option>
+          </select>
+          <select id="dashLocationTester" class="glass-input" aria-label="Switch City or State Location">
+            <option value="live">Use Live GPS Origin</option>
+            {% for hub in origin_hubs %}
+            <option value="{{ hub.lat }},{{ hub.lng }}">{{ hub.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="data-transparency-note">
+        <span><strong>Data Transparency:</strong> <em>Annual Visitors</em> shows official State Tourism annual footfall records (never fabricated per-site counts). <em>AI Popularity %</em> is calculated transparently from footfall volume (35%), historical demand (35%), rating (20%), and heritage significance (10%).</span>
+      </div>
+
+      <!-- Ranked Top 5 Interactive Destination Cards -->
+      <div id="liveTop5Grid" class="live-top5-grid"></div>
+
+      <!-- Interactive Map & Turn-by-Turn Route Preview -->
+      <div id="liveDiscoveryMapPanel" class="live-map-panel">
+        <div class="live-map-header">
+          <div>
+            <span class="eyebrow">SMART ROUTE PREVIEW &amp; GOOGLE MAPS NAVIGATION</span>
+            <h3 id="liveMapTitle">Select any destination above to preview route</h3>
+            <p id="liveMapSubtitle" class="top5-meta"></p>
+          </div>
+          <div class="live-map-actions">
+            <button type="button" id="liveMapTabRadar" class="mini-btn active">AI Radar &amp; Route</button>
+            <button type="button" id="liveMapTabGoogle" class="mini-btn">Interactive Google Map</button>
+            <a id="liveMapDirectionsBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-turn-by-turn" style="padding:10px 18px;font-size:0.86rem;">
+              <span>Open Google Maps Turn-by-Turn ↗</span>
+            </a>
+          </div>
+        </div>
+        <div class="live-map-body">
+          <canvas id="liveDiscoveryCanvas" width="880" height="270" aria-label="Live GPS and Top 5 Destinations Map"></canvas>
+          <iframe id="liveDiscoveryIframe" class="map-embed hidden" style="height:290px;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps Turn-by-Turn Route"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. 36 STATES & UTs DESTINATIONS DIRECTORY -->
+    <div id="panelDestinations" class="workspace-panel hidden">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">PAN-INDIA ATLAS · 28 STATES + 8 UNION TERRITORIES</span>
+          <h2>36 States &amp; Union Territories — 180 Flagship Places</h2>
+          <p class="panel-desc">Click any State to launch its AI Top-5 Discovery, or click any destination card to immediately compute Haversine distance &amp; launch live turn-by-turn navigation.</p>
+        </div>
+        <div class="filter-bar">
+          <select id="regionFilterSelect" class="glass-input" aria-label="Filter by Indian Region">
+            <option value="ALL">All Regions (36)</option>
+            <option value="South India">South India</option>
+            <option value="North India">North India</option>
+            <option value="West">West India &amp; Coast</option>
+            <option value="East India">East India</option>
+            <option value="North-East">North-East India</option>
+            <option value="Central India">Central India</option>
+            <option value="Himalaya">Himalaya &amp; Islands</option>
+          </select>
+          <input id="dirSearchInput" type="search" class="glass-input" placeholder="Filter states, cities, temples, lakes..." aria-label="Filter states and places" />
+        </div>
+      </div>
+
+      <div id="statesDirectoryGrid" class="states-grid"></div>
+    </div>
+
+    <!-- 2. AI TOP-5 DISCOVERY + 7 SMART FEATURES WORKSPACE -->
+    <div id="panelFeatures" class="workspace-panel hidden">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow" id="wsStateEyebrow">ACTIVE WORKSPACE · KERALA</span>
+          <h2 id="wsStateTitle">Kerala — AI Top-5 Discovery &amp; 7 Smart Features</h2>
+          <p id="wsStateCulture" class="panel-desc"></p>
+        </div>
+        <div class="ws-state-switcher">
+          <label for="wsStateSelect" class="sr-only">Select State or UT</label>
+          <select id="wsStateSelect" class="glass-input"></select>
+        </div>
+      </div>
+
+      <!-- AI Top-5 Flagship Places Grid (Every Card Click-to-Navigate!) -->
+      <div class="subsection-title-row">
+        <h3>AI-Curated Top 5 Places <span class="badge-chip">Click Any Place to Navigate</span></h3>
+        <span id="wsStateGreeting" class="greeting-chip"></span>
+      </div>
+      <div id="top5Grid" class="top5-grid"></div>
+
+      <!-- 7 Smart Features Interactive Tabs -->
+      <div class="smart-features-box">
+        <div class="features-tabs" role="tablist" aria-label="7 Smart Tourism Features">
+          <button type="button" class="feature-tab active" data-ftab="itinerary" role="tab">1. AI Itinerary Planner</button>
+          <button type="button" class="feature-tab" data-ftab="crowd" role="tab">2. ML Crowd Predictor</button>
+          <button type="button" class="feature-tab" data-ftab="guide" role="tab">3. Cultural AI Guide</button>
+          <button type="button" class="feature-tab" data-ftab="budget" role="tab">4. Budget Estimator</button>
+          <button type="button" class="feature-tab" data-ftab="weather" role="tab">5. Weather &amp; Season</button>
+          <button type="button" class="feature-tab" data-ftab="safety" role="tab">6. Safety &amp; SOS</button>
+          <button type="button" class="feature-tab" data-ftab="bookmarks" role="tab">7. Saved Trip Board</button>
+        </div>
+
+        <div id="featureTabContent" class="feature-tab-body"></div>
+      </div>
+    </div>
+
+    <!-- 3. ANALYTICS & RESEARCH (GROUP NO. 22 ACADEMIC & ML TELEMETRY) -->
+    <div id="panelAnalytics" class="workspace-panel hidden">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">ACADEMIC RESEARCH &amp; ML EVALUATION · VTU BELAGAVI</span>
+          <h2>BharatTrip Analytics, Crowd ML Metrics &amp; Attribution</h2>
+          <p class="panel-desc">Real-time evaluation of scikit-learn RandomForest crowd predictions, Pan-India official tourism footfall distribution, and Haversine routing telemetry.</p>
+        </div>
+      </div>
+      <div id="analyticsContainer" class="analytics-grid"></div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE LOCATION & DIRECTION DRAWER (MANDATORY CLICK-TO-NAVIGATE ENGINE) -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="navDrawer" class="nav-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawerPlaceTitle">
+    <div class="drawer-header">
+      <div>
+        <span id="drawerStateBadge" class="drawer-badge">KERALA · HILL STATION</span>
+        <h2 id="drawerPlaceTitle">Munnar Tea Estates</h2>
+        <p id="drawerAddress" class="drawer-address">Kannan Devan Hills, Munnar, Idukki, Kerala 685612</p>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="icon-circle-btn" aria-label="Close Direction Drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-scroll">
+      <!-- Origin Detection & Hub Switcher -->
+      <div class="drawer-card">
+        <div class="drawer-card-head">
+          <span>Origin Coordinates (Real-Time GPS / Hub)</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="detectGpsBtn" class="mini-btn">Detect Live GPS</button>
+            <button type="button" id="watchGpsBtn" class="mini-btn" title="Continuously track live movement">Watch Live</button>
+          </div>
+        </div>
+        <div id="liveLocationDetails" class="top5-meta" style="margin-bottom:8px;color:#99f6e4;">Detecting live GPS location...</div>
+        <div class="origin-controls">
+          <select id="originHubSelect" class="glass-input" aria-label="Select Origin City Hub">
+            <option value="live">Live GPS Location (Auto-Detected)</option>
+            {% for hub in origin_hubs %}
+            <option value="{{ hub.lat }},{{ hub.lng }}">{{ hub.name }}</option>
+            {% endfor %}
+          </select>
+          <div class="coords-pair">
+            <input type="number" step="0.0001" id="manualOriginLat" class="glass-input" placeholder="Lat" aria-label="Origin Latitude" />
+            <input type="number" step="0.0001" id="manualOriginLng" class="glass-input" placeholder="Lng" aria-label="Origin Longitude" />
+            <button type="button" id="applyManualOriginBtn" class="mini-btn">Update</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WGS-84 & Place Facts -->
+      <div class="drawer-meta-grid">
+        <div class="meta-tile">
+          <span class="meta-label">Destination WGS-84</span>
+          <strong id="drawerDestCoords">10.0889, 77.0595</strong>
+        </div>
+        <div class="meta-tile">
+          <span class="meta-label">Straight-Line Haversine</span>
+          <strong id="drawerHaversine">— km</strong>
+        </div>
+        <div class="meta-tile">
+          <span class="meta-label">Timings &amp; Best Season</span>
+          <strong id="drawerTimings">—</strong>
+        </div>
+        <div class="meta-tile">
+          <span class="meta-label">Entry Fee &amp; Rating</span>
+          <strong id="drawerEntryFee">—</strong>
+        </div>
+      </div>
+
+      <!-- Travel Mode Switcher -->
+      <div class="mode-switcher" role="group" aria-label="Travel Mode">
+        <button type="button" class="mode-btn active" data-mode="driving">Car / Cab</button>
+        <button type="button" class="mode-btn" data-mode="two_wheeler">Two-Wheeler</button>
+        <button type="button" class="mode-btn" data-mode="cycling">Cycling</button>
+        <button type="button" class="mode-btn" data-mode="walking">Walking</button>
+        <button type="button" class="mode-btn" data-mode="transit">Transit</button>
+      </div>
+
+      <!-- Computed Route Telemetry -->
+      <div class="route-summary-box">
+        <div>
+          <span class="meta-label">Road Distance (Est.)</span>
+          <div id="routeRoadKm" class="route-big">— km</div>
+        </div>
+        <div>
+          <span class="meta-label">Estimated Travel Time</span>
+          <div id="routeEta" class="route-big accent">—</div>
+        </div>
+        <div>
+          <span class="meta-label">Est. Travel Cost</span>
+          <div id="routeCost" class="route-big">₹—</div>
+        </div>
+      </div>
+
+      <!-- Interactive Great-Circle Route Visualizer + Embedded Map Preview -->
+      <div class="route-preview-box">
+        <div class="preview-tabs">
+          <button type="button" id="tabVectorRoute" class="mini-btn active">Great-Circle Route Canvas</button>
+          <button type="button" id="tabMapEmbed" class="mini-btn">Live Map Embed</button>
+        </div>
+        <canvas id="routeCanvas" width="460" height="145" aria-label="Haversine Route Trajectory"></canvas>
+        <iframe id="gmapsEmbedFrame" class="map-embed hidden" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps Route Preview"></iframe>
+      </div>
+
+      <p id="drawerPlaceDesc" class="drawer-desc"></p>
+
+      <!-- Universal Google Maps Directions Deep-Link Button -->
+      <div class="drawer-cta-stack">
+        <a id="startTurnByTurnBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-turn-by-turn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+          <span>Start Live Turn-by-Turn Directions</span>
+        </a>
+        <div class="drawer-sub-actions">
+          <button type="button" id="drawerBookmarkBtn" class="mini-btn">Bookmark Place</button>
+          <button type="button" id="copyCoordsBtn" class="mini-btn">Copy WGS-84</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- INSTANT PAN-INDIA SEARCH AUTOCOMPLETE MODAL -->
+  <div id="searchModal" class="search-modal hidden" role="dialog" aria-modal="true" aria-label="Search Pan-India Destinations">
+    <div class="search-box">
+      <div class="search-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="M20 20l-4.2-4.2"></path>
+        </svg>
+        <input id="globalSearchInput" type="text" placeholder="Search any Indian State, UT, city, monument, lake, or temple..." autocomplete="off" />
+        <button type="button" id="closeSearchBtn" class="mini-btn">ESC</button>
+      </div>
+      <div id="searchResultsList" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- MY LIVE LOCATION & NEARBY ATTRACTIONS MODAL -->
+  <div id="liveLocationModal" class="search-modal hidden" role="dialog" aria-modal="true" aria-label="My Live Location and Nearby Destinations">
+    <div class="search-box">
+      <div class="search-input-row" style="justify-content:space-between;">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">REAL-TIME GEOLOCATION ENGINE</span>
+          <h3 id="liveModalTitle" style="font-size:1.1rem;">My Live Location</h3>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="modalDetectGpsBtn" class="btn-primary-sm" style="padding:7px 14px;">Detect Live GPS</button>
+          <button type="button" id="closeLiveModalBtn" class="mini-btn">ESC</button>
+        </div>
+      </div>
+      <div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;">
+        <div>
+          <div id="liveModalAddress" style="font-size:0.88rem;font-weight:600;color:#99f6e4;">Detecting coordinates...</div>
+          <div id="liveModalCoords" class="top5-meta">WGS-84: —</div>
+        </div>
+        <select id="liveModalHubFallback" class="glass-input" aria-label="Fallback City Hub">
+          {% for hub in origin_hubs %}
+          <option value="{{ hub.lat }},{{ hub.lng }}">{{ hub.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="padding:10px 18px 4px;font-size:0.76rem;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,255,255,0.68);font-weight:700;">
+        Nearest Flagship Places From Your Live Location
+      </div>
+      <div id="nearbyPlacesList" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- Initial Bootstrapped State Payload -->
+  <script>
+    window.__BHARATTRIP_BOOTSTRAP__ = {
+      states: {{ states | tojson }},
+      originHubs: {{ origin_hubs | tojson }},
+      academic: {{ academic | tojson }}
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/navigation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
